@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>초등 한국어 문법 학습지</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style id="lockcss">
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:#f9d45c;color:#1d2b3a;font:17px/1.55 'Noto Sans KR',sans-serif;word-break:keep-all}
+#lock{width:100%;max-width:440px}
+#lock svg{display:block;height:130px;margin:0 auto -5px}
+#lock form{background:#fff;border:3px solid #1d2b3a;padding:26px 24px}
+#lock h1{font:400 32px/1.2 Jua,'Noto Sans KR',sans-serif;margin:0 0 18px}
+#lock label{display:block;font-weight:700}
+#pw{display:block;width:100%;height:52px;margin-top:6px;border:2px solid #1d2b3a;border-radius:12px;padding:0 14px;font:18px 'Noto Sans KR',sans-serif;color:inherit;background:#fff}
+#lock .ck{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;margin-top:6px}
+#lock .ck input{flex:none;width:20px;height:20px;margin:0}
+#go{width:100%;min-height:52px;margin-top:8px;border:0;border-radius:12px;background:#b4490a;color:#fff;font:700 18px 'Noto Sans KR',sans-serif;cursor:pointer}
+#go:disabled{opacity:.6}
+#lock :focus-visible{outline:3px solid #1f5a96;outline-offset:3px}
+#lmsg{margin:14px 0 0;min-height:1.55em}
+#kt{margin:16px 0 0}
+</style>
+</head>
+<body>
+<main id="lock">
+<svg viewBox="-60 -42 120 192" aria-hidden="true"><g transform="translate(0 0) scale(1)"><path d="M-33 -4 Q-36 40 -26 46 L26 46 Q36 40 33 -4 Z" fill="#2a2422"/><g stroke="#1d2b3a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-22 92 L-20 142 L-3 142 L0 104 L3 142 L20 142 L22 92 Z" fill="#4a5a6b"/><path d="M-22 142 h20 M2 142 h20" stroke-width="7"/><path d="M-14 28 Q-29 32 -28 52 L-24 98 L24 98 L28 52 Q29 32 14 28 Z" fill="#cfe2f5"/><path d="M-23 44 Q-42 62 -40 82" stroke="#1d2b3a" stroke-width="15"/><path d="M-23 44 Q-42 62 -40 82" stroke="#cfe2f5" stroke-width="10.5"/><circle cx="-40" cy="85" r="7" fill="#d9a57b"/><path d="M23 46 Q44 52 46 26" stroke="#1d2b3a" stroke-width="15"/><path d="M23 46 Q44 52 46 26" stroke="#cfe2f5" stroke-width="10.5"/><circle cx="47" cy="21" r="7" fill="#d9a57b"/><circle r="31" fill="#d9a57b"/><path d="M-31 2 Q-34 -36 0 -36 Q34 -36 31 2 Q22 -6 18 -17 Q-4 -8 -20 -16 Q-24 -4 -31 2 Z" fill="#2a2422"/><path d="M-9 11 Q0 20 9 11"/></g><circle cx="-11" cy="0" r="3" fill="#1d2b3a"/><circle cx="11" cy="0" r="3" fill="#1d2b3a"/></g></svg>
+<form id="f">
+<h1>초등 한국어<br>문법 학습지</h1>
+<label for="pw">비밀번호</label>
+<input id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+<label class="ck"><input id="see" type="checkbox">비밀번호 보기</label>
+<label class="ck" style="margin-top:0"><input id="keep" type="checkbox">이 기기에서 기억하기 (함께 쓰는 컴퓨터는 켜지 마세요)</label>
+<button id="go">열기</button>
+<p id="lmsg" role="status"></p>
+</form>
+<p id="kt" hidden>카카오톡 안에서는 PDF 받기와 인쇄가 안 될 수 있어요. <a id="ktl">다른 브라우저로 열기</a></p>
+<noscript>이 페이지는 자바스크립트를 켜야 열려요.</noscript>
+</main>
+<script>
+{
+// 파일은 모두 AES-256-GCM으로 잠겨 있음. 비밀번호로 만든 열쇠가 파일 열쇠를 풀고, 파일 열쇠가 나머지를 풂
+const L={"salt": "VkwpNYZraqbpFnVRuu7Ncg==", "n": 600000, "key": "uUYXC07Uhpd4Ld1eqbjU9DVuyVtHcdLLBEYRv/rxjOYPJyBbQlx3wjAKOQYt/CRus7BMpargxbhzDLb6", "app": "4355b8dfc6722b26461a4a72"},KEY='korean-grammar-'+L.salt.slice(0,8);
+const $=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64=b=>btoa(String.fromCharCode(...b));
+const open_=async(k,b)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12)));
+const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const load=async f=>{const r=await fetch('d/'+f);if(!r.ok)throw Error(r.status);return new Uint8Array(await r.arrayBuffer())};
+const mem=()=>{for(const s of['sessionStorage','localStorage'])try{const v=window[s].getItem(KEY);if(v)return v}catch{}};
+const forget=()=>{for(const s of['sessionStorage','localStorage'])try{window[s].removeItem(KEY)}catch{}};
+async function start(raw){
+  const k=await imp(raw),o=JSON.parse(new TextDecoder().decode(await open_(k,await load(L.app))));
+  const urls={};
+  window.vault={
+    bytes:async p=>open_(k,await load(o.map[p])),
+    url:p=>urls[p]??=vault.bytes(p).then(b=>URL.createObjectURL(new Blob([b],{type:'image/webp'}))).catch(e=>{delete urls[p];throw e}),
+    lock(){forget();location.replace(location.pathname)}
+  };
+  $('lockcss').remove();const c=document.createElement('style');c.textContent=o.css;document.head.append(c);
+  document.body.innerHTML=o.body;const s=document.createElement('script');s.textContent=o.js;document.body.append(s);
+}
+$('see').onchange=e=>{$('pw').type=e.target.checked?'text':'password'};
+$('f').onsubmit=async e=>{
+  e.preventDefault();$('go').disabled=true;$('lmsg').textContent='여는 중이에요.';
+  let raw;
+  try{
+    const p=$('pw').value.toLowerCase().replace(/[\s-]/g,'');
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+    const w=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(L.salt),iterations:L.n},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    raw=await open_(w,un(L.key));
+  }catch{$('lmsg').textContent='비밀번호가 맞지 않아요. 한/영 키를 확인하고 다시 넣어 주세요.';$('go').disabled=false;$('pw').select();return}
+  try{window[$('keep').checked?'localStorage':'sessionStorage'].setItem(KEY,b64(raw))}catch{}
+  try{await start(raw)}catch{$('lmsg').textContent='자료를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';$('go').disabled=false}
+};
+if(/KAKAOTALK/i.test(navigator.userAgent)){$('kt').hidden=false;$('ktl').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
+const v=mem();if(v)start(un(v)).catch(e=>{if(e.name=='OperationError')forget()});
+}
+</script>
+</body>
+</html>
